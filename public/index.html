@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>King Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 id="welcomeMsg">로딩 중...</h2>
+        <div id="content" style="display:none;">
+            <p>게시판 서비스에 오신 것을 환영합니다.</p>
+            <button id="logoutBtn">로그아웃</button>
+        </div>
+        <div id="authLinks" style="display:none;">
+            <a href="login.html">로그인이 필요합니다.</a>
+        </div>
+    </div>
+
+    <script>
+        async function checkAuth() {
+            const res = await fetch('/api/me');
+            const data = await res.json();
+            const welcomeMsg = document.getElementById('welcomeMsg');
+            const content = document.getElementById('content');
+            const authLinks = document.getElementById('authLinks');
+
+            if (data.loggedIn) {
+                welcomeMsg.textContent = '환영합니다, ' + data.username + '님!';
+                content.style.display = 'block';
+            } else {
+                welcomeMsg.textContent = '로그인이 필요합니다.';
+                authLinks.style.display = 'block';
+            }
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.reload();
+        });
+
+        checkAuth();
+    </script>
+</body>
+</html>

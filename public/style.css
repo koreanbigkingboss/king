@@ -1,0 +1,10 @@
+body { background: #1a1a1b; color: #d7dadc; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+.container { background: #272729; padding: 2rem; border-radius: 8px; width: 100%; max-width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+h2 { text-align: center; color: #fff; margin-bottom: 20px; }
+input { width: 100%; padding: 12px; margin: 10px 0; background: #343437; border: 1px solid #474748; color: #fff; border-radius: 4px; box-sizing: border-box; }
+.checkbox-group { display: flex; align-items: center; margin: 10px 0; font-size: 0.9rem; }
+.checkbox-group input { width: auto; margin-right: 10px; }
+button { width: 100%; padding: 12px; background: #0079d3; border: none; color: #fff; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+button:hover { background: #005fa3; }
+a { color: #4fbcff; text-decoration: none; font-size: 0.9rem; display: block; text-align: center; margin-top: 20px; }
+p.error { color: #ff585b; font-size: 0.85rem; text-align: center; margin-top: 10px; }

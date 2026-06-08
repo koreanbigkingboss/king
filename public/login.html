@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인 - King Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>로그인</h2>
+        <form id="loginForm">
+            <input type="text" id="username" placeholder="아이디" required>
+            <input type="password" id="password" placeholder="비밀번호" required>
+            <div class="checkbox-group">
+                <input type="checkbox" id="autoLogin">
+                <label for="autoLogin">자동 로그인</label>
+            </div>
+            <button type="submit">로그인</button>
+        </form>
+        <p id="message" class="error"></p>
+        <a href="register.html">계정이 없으신가요? 회원가입</a>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const autoLogin = document.getElementById('autoLogin').checked;
+            const message = document.getElementById('message');
+
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, autoLogin })
+            });
+            const data = await res.json();
+            if (data.success) {
+                window.location.href = 'index.html';
+            } else {
+                message.textContent = data.message;
+            }
+        });
+    </script>
+</body>
+</html>
